@@ -1,5 +1,6 @@
 gradio
 langchain
+langchain-core
 langchain-community
 langchain-ibm
 chromadb

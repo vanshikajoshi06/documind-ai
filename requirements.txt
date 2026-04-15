@@ -3,6 +3,7 @@ langchain
 langchain-core
 langchain-community
 langchain-ibm
+langchain-text-splitters
 chromadb
 pytesseract
 Pillow

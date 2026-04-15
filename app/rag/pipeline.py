@@ -2,7 +2,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from langchain_core.prompts import PromptTemplate
-from langchain.chains import RetrievalQA
 
 from app.rag.retriever import get_retriever, document_loader
 from app.memory.memory import add_to_history
@@ -20,10 +19,9 @@ def get_qa_chain(llm, retriever):
 
     Rules:
     - Do NOT use outside knowledge
-    - Do NOT make up answers
-    - If answer is partially available, answer based on available info
-    - If completely missing, say: "Not found in the document."
-    - Keep answer clear and structured
+    - Do NOT guess
+    - If answer is not found, say: "Not found in the document."
+    - Keep answer clear and concise
 
     Context:
     {context}
@@ -34,19 +32,21 @@ def get_qa_chain(llm, retriever):
     Answer:
     """
 
+    from langchain_core.prompts import PromptTemplate
+
     PROMPT = PromptTemplate(
         template=prompt_template,
         input_variables=["context", "question"]
     )
 
-    qa_chain = RetrievalQA.from_chain_type(
-        llm=llm,
-        retriever=retriever,
-        chain_type="stuff",
-        chain_type_kwargs={"prompt": PROMPT}
-    )
+    def qa_fn(query):
+        docs = retriever.get_relevant_documents(query)
+        context = "\n\n".join([doc.page_content for doc in docs])
 
-    return qa_chain
+        final_prompt = PROMPT.format(context=context, question=query)
+        return llm.invoke(final_prompt)
+
+    return qa_fn
 
 
 # 🔁 MAIN FUNCTION
@@ -123,7 +123,7 @@ def run_qa(files, query):
             Answer strictly using the provided context.
             """
 
-            answer = qa_chain.run(enhanced_query)
+            answer = qa_chain(enhanced_query)
 
             add_to_history(query, answer)
 

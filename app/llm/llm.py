@@ -16,9 +16,9 @@ def get_llm():
 
     llm = WatsonxLLM(
         model_id=model_id,
-        url=os.getenv("IBM_URL"),
-        project_id=os.getenv("IBM_PROJECT_ID"),
-        apikey=os.getenv("IBM_API_KEY"),
+        url=os.getenv("https://eu-de.ml.cloud.ibm.com"),
+        project_id=os.getenv("39858c2f-7bcb-40fc-944e-25269e6bcfc4"),
+        apikey=os.getenv("CcIhRT-I9xoCL1M-iQssLr3FgILtFuD227S2W263YFEC"),
         params=parameters,
     )
 

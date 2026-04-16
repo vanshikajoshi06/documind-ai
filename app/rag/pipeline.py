@@ -14,15 +14,13 @@ from app.agents.router_agent import route_query
 def get_qa_chain(llm, retriever):
 
     prompt_template = """
-    You are a document-based assistant.
+    You are a strict document-based assistant.
 
-    Use ONLY the provided context to answer the question.
+    ONLY extract information that is explicitly present in the context.
 
-    Rules:
-    - Do NOT use outside knowledge
-    - Do NOT guess
-    - If answer is not found, say: "Not found in the document."
-    - Keep answer clear and concise
+    Do NOT infer, generalize, or add external knowledge.
+
+    If the question asks for topics, return ONLY the exact topics mentioned.
 
     Context:
     {context}
@@ -43,8 +41,8 @@ def get_qa_chain(llm, retriever):
     def qa_fn(query):
         docs = retriever.invoke(query)
         
-        # If multiple docs → keep top relevant only
-        docs = docs[:3]
+        # prioritize richer chunks
+        docs = sorted(docs, key=lambda x: len(x.page_content), reverse=True)[:3]
 
         # Safety check
         if not docs:

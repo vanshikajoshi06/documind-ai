@@ -132,8 +132,7 @@ def create_ui():
                     label="Answer",
                     lines=14,
                     max_lines=30,
-                    interactive=False,
-                    show_copy_button=True
+                    interactive=False
                 )
 
                 flag = gr.Button("Flag")

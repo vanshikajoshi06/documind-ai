@@ -130,7 +130,10 @@ def create_ui():
             with gr.Column(scale=1):
                 answer = gr.Textbox(
                     label="Answer",
-                    lines=14
+                    lines=14,
+                    max_lines=30,
+                    interactive=False,
+                    show_copy_button=True
                 )
 
                 flag = gr.Button("Flag")

@@ -13,23 +13,25 @@ from app.agents.router_agent import route_query
 # 🔥 IMPROVED RAG PROMPT (UPDATED FOR NEW LANGCHAIN)
 def get_qa_chain(llm, retriever):
 
-    prompt_template = """
-    You are a strict document-based assistant.
+   prompt_template = """
+   You are a document-based assistant.
 
-    ONLY extract information that is explicitly present in the context.
+   Extract COMPLETE information from the context.
 
-    Do NOT infer, generalize, or add external knowledge.
+   Rules:
+   - Include ALL relevant points
+   - Do NOT skip details
+   - Do NOT summarize unless asked
+   - Do NOT add external knowledge
 
-    If the question asks for topics, return ONLY the exact topics mentioned.
+   Context:
+   {context}
 
-    Context:
-    {context}
+   Question:
+   {question}
 
-    Question:
-    {question}
-
-    Answer:
-    """
+   Answer:
+   """
 
     from langchain_core.prompts import PromptTemplate
 
@@ -42,7 +44,7 @@ def get_qa_chain(llm, retriever):
         docs = retriever.invoke(query)
         
         # prioritize richer chunks
-        docs = sorted(docs, key=lambda x: len(x.page_content), reverse=True)[:3]
+        docs = docs[:6]
 
         # Safety check
         if not docs:

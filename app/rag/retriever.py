@@ -57,8 +57,8 @@ def vector_database(chunks):
     embedding_model = watsonx_embedding()
 
     vectordb = Chroma.from_documents(
-        chunks,
-        embedding_model,
+        documents=chunks,
+        embedding=embedding_model,
         persist_directory=PERSIST_DIR
     )
 

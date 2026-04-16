@@ -1,9 +1,6 @@
-from ibm_watsonx_ai.metanames import EmbedTextParamsMetaNames
-from langchain_ibm import WatsonxEmbeddings
-from dotenv import load_dotenv
 import os
-
-load_dotenv()
+from langchain_ibm import WatsonxEmbeddings
+from ibm_watsonx_ai.metanames import EmbedTextParamsMetaNames
 
 
 def watsonx_embedding():
@@ -12,11 +9,11 @@ def watsonx_embedding():
     }
 
     embedding = WatsonxEmbeddings(
-    model_id="sentence-transformers/all-MiniLM-L6-v2",
-    url=os.getenv("IBM_URL"),
-    project_id=os.getenv("IBM_PROJECT_ID"),
-    apikey=os.getenv("IBM_API_KEY"),
-    params=embed_params,
-)
+        model_id="ibm/slate-30m-english-rtrvr",
+        url=os.environ.get("WATSONX_URL"),
+        project_id=os.environ.get("WATSONX_PROJECT_ID"),
+        apikey=os.environ.get("WATSONX_APIKEY"),
+        params=embed_params,
+    )
 
     return embedding

@@ -12,7 +12,7 @@ from app.agents.router_agent import route_query
 # 🔥 IMPROVED RAG PROMPT
 def get_qa_chain(llm, retriever):
 
-   prompt_template = """
+    prompt_template = """
 You are a document extraction system.
 
 STRICT RULES:

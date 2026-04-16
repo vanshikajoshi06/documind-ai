@@ -6,8 +6,6 @@ import uuid
 
 from app.rag.embeddings import watsonx_embedding
 
-# ✅ Unique DB per session
-PERSIST_DIR = f"vectorstore/chroma_db_{uuid.uuid4()}"
 
 from PIL import Image
 import pytesseract
@@ -66,10 +64,7 @@ def vector_database(chunks):
     vectordb = Chroma.from_documents(
         documents=chunks,
         embedding=embedding_model,
-        persist_directory=PERSIST_DIR
     )
-
-    vectordb.persist()
     return vectordb
 
 

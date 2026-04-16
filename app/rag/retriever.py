@@ -94,6 +94,7 @@ def get_retriever(files):
     return vectordb.as_retriever(
         search_type="similarity",
         search_kwargs={
-            "k": 6
+            "k": 12,
+            "fetch_k": 40
         }
     )

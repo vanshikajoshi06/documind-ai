@@ -33,8 +33,6 @@ def get_qa_chain(llm, retriever):
    Answer:
    """
 
-    from langchain_core.prompts import PromptTemplate
-
     PROMPT = PromptTemplate(
         template=prompt_template,
         input_variables=["context", "question"]

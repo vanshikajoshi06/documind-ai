@@ -76,6 +76,7 @@ def create_ui():
     textarea[readonly] {
         background-color: #020617 !important;
         border: 1px solid #1e293b !important;
+        overflow-y: auto !important;
     }
 
     /* ✨ Suggested buttons */
@@ -131,7 +132,7 @@ def create_ui():
                 answer = gr.Textbox(
                     label="Answer",
                     lines=14,
-                    max_lines=30,
+                    max_lines=14,
                     interactive=False
                 )
 

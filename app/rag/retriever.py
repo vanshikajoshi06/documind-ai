@@ -92,9 +92,8 @@ def get_retriever(files):
     vectordb = vector_database(chunks)
 
     return vectordb.as_retriever(
-        search_type="mmr",
+        search_type="similarity",
         search_kwargs={
-            "k": 8,
-            "fetch_k": 20
+            "k": 3
         }
     )

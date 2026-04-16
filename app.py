@@ -1,3 +1,5 @@
+import os
+print("ENV CHECK:", os.environ)
 from app.frontend.ui import create_ui
 
 demo = create_ui()

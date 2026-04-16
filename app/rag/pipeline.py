@@ -41,7 +41,7 @@ Answer:
         docs = retriever.invoke(query)
 
         # prioritize enough chunks
-        docs = docs[:6]
+        #docs = docs[:6]
 
         # Safety check
         if not docs:

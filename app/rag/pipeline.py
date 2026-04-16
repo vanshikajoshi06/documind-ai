@@ -15,11 +15,10 @@ def get_qa_chain(llm, retriever):
     prompt_template = """
 You are a document-based assistant.
 
-Extract COMPLETE information from the context.
-
 Rules:
-- Include ALL relevant points
-- Do NOT skip details
+- Extract ALL relevant information from the context
+- If question involves multiple items (like modules), include ALL of them
+- Do NOT miss any section
 - Do NOT summarize unless asked
 - Do NOT add external knowledge
 
@@ -29,7 +28,7 @@ Context:
 Question:
 {question}
 
-Answer:
+Answer in structured format:
 """
 
     PROMPT = PromptTemplate(
@@ -38,10 +37,10 @@ Answer:
     )
 
     def qa_fn(query):
-        docs = retriever.invoke(query)
+        docs = retriever.invoke(query + " include all modules all topics")
 
         # prioritize enough chunks
-        docs = docs[:12]
+        docs = docs[:15]
 
         # Safety check
         if not docs:

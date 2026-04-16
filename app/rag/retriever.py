@@ -72,16 +72,27 @@ def get_retriever(files):
 
     for file in files:
         data = document_loader(file)
-        all_docs.extend(data)
+
+        # ✅ FIX 1: ensure data is not empty
+        if data:
+            all_docs.extend(data)
+
+    # ✅ FIX 2: stop if no docs
+    if not all_docs:
+        raise ValueError("No documents loaded from files!")
 
     chunks = text_splitter(all_docs)
+
+    # ✅ FIX 3: stop if no chunks
+    if not chunks:
+        raise ValueError("Text splitting resulted in empty chunks!")
+
     vectordb = vector_database(chunks)
 
-    # ✅ Use MMR (better relevance + diversity)
     return vectordb.as_retriever(
         search_type="mmr",
         search_kwargs={
-            "k": 8,          # number of final docs
-            "fetch_k": 20    # initial pool before filtering
+            "k": 8,
+            "fetch_k": 20
         }
     )

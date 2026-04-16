@@ -41,14 +41,10 @@ def get_qa_chain(llm, retriever):
     )
 
     def qa_fn(query):
-        # ✅ FIXED HERE (new LangChain method)
         docs = retriever.invoke(query)
-
-        # 🔥 FILTER by source (optional but powerful)
-        sources = set([doc.metadata.get("source") for doc in docs])
-
+        
         # If multiple docs → keep top relevant only
-        docs = docs[:4]
+        docs = docs[:3]
 
         # Safety check
         if not docs:

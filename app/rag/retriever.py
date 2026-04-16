@@ -28,15 +28,22 @@ def document_loader(file):
         return docs
 
     elif file.lower().endswith((".png", ".jpg", ".jpeg")):
-        image = Image.open(file)
-        image = image.convert("L")  # grayscale
-        image = image.resize((image.width * 2, image.height * 2))  # upscale
+        try:
+            image = Image.open(file)
+            image = image.convert("L")
+            image = image.resize((image.width * 2, image.height * 2))
 
-        text = pytesseract.image_to_string(image, config='--psm 6')
+            text = pytesseract.image_to_string(image, config='--psm 6')
+
+            if not text.strip():
+                text = "No readable text found in image."
+
+        except Exception:
+            text = "Image processing not supported in this environment."
 
         return [Document(
-            page_content=text,
-            metadata={"source": file, "page": 1}
+             page_content=text,
+             metadata={"source": file, "page": 1}
         )]
 
     else:

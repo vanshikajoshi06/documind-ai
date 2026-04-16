@@ -9,29 +9,28 @@ from app.llm.llm import get_llm
 from app.agents.router_agent import route_query
 
 
-# 🔥 IMPROVED RAG PROMPT (BALANCED)
-# 🔥 IMPROVED RAG PROMPT (UPDATED FOR NEW LANGCHAIN)
+# 🔥 IMPROVED RAG PROMPT
 def get_qa_chain(llm, retriever):
 
-   prompt_template = """
-   You are a document-based assistant.
+    prompt_template = """
+You are a document-based assistant.
 
-   Extract COMPLETE information from the context.
+Extract COMPLETE information from the context.
 
-   Rules:
-   - Include ALL relevant points
-   - Do NOT skip details
-   - Do NOT summarize unless asked
-   - Do NOT add external knowledge
+Rules:
+- Include ALL relevant points
+- Do NOT skip details
+- Do NOT summarize unless asked
+- Do NOT add external knowledge
 
-   Context:
-   {context}
+Context:
+{context}
 
-   Question:
-   {question}
+Question:
+{question}
 
-   Answer:
-   """
+Answer:
+"""
 
     PROMPT = PromptTemplate(
         template=prompt_template,
@@ -40,8 +39,8 @@ def get_qa_chain(llm, retriever):
 
     def qa_fn(query):
         docs = retriever.invoke(query)
-        
-        # prioritize richer chunks
+
+        # prioritize enough chunks
         docs = docs[:6]
 
         # Safety check
@@ -103,12 +102,12 @@ def run_qa(files, query):
             llm = get_llm()
 
             prompt = f"""
-            The following text was extracted from an image:
+The following text was extracted from an image:
 
-            {all_text}
+{all_text}
 
-            Explain this clearly and accurately.
-            """
+Explain this clearly and accurately.
+"""
 
             return llm.invoke(prompt)
 
@@ -122,17 +121,17 @@ def run_qa(files, query):
 
             # 🔥 SMART QUERY ENHANCEMENT
             enhanced_query = f"""
-            User question: {query}
+User question: {query}
 
-            Understand the question carefully.
+Understand the question carefully.
 
-            - If asking for summary → summarize all documents
-            - If asking for key points → extract main points
-            - If comparing → compare all uploaded documents
-            - Otherwise → answer normally from the documents
+- If asking for summary → summarize all documents
+- If asking for key points → extract main points
+- If comparing → compare all uploaded documents
+- Otherwise → answer normally from the documents
 
-            Answer strictly using the provided context.
-            """
+Answer strictly using the provided context.
+"""
 
             answer = qa_chain(enhanced_query)
 

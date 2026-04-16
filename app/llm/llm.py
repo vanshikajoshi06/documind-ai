@@ -11,11 +11,10 @@ def get_llm():
         GenParams.TEMPERATURE: 0.5,
     }
 
-    url = os.environ.get("https://eu-de.ml.cloud.ibm.com")
-    apikey = os.environ.get("CcIhRT-I9xoCL1M-iQssLr3FgILtFuD227S2W263YFEC")
-    project_id = os.environ.get("39858c2f-7bcb-40fc-944e-25269e6bcfc4")
+    url = os.environ.get("WATSONX_URL")
+    apikey = os.environ.get("WATSONX_APIKEY")
+    project_id = os.environ.get("WATSONX_PROJECT_ID")
 
-    # 🔥 DEBUG PRINT (IMPORTANT)
     print("URL:", url)
     print("APIKEY:", apikey)
     print("PROJECT:", project_id)

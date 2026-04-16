@@ -9,7 +9,7 @@ def watsonx_embedding():
     }
 
     embedding = WatsonxEmbeddings(
-        model_id="ibm/slate-30m-english-rtrvr",
+        model_id="sentence-transformers/all-MiniLM-L6-v2",
         url=os.environ.get("WATSONX_URL"),
         project_id=os.environ.get("WATSONX_PROJECT_ID"),
         apikey=os.environ.get("WATSONX_APIKEY"),

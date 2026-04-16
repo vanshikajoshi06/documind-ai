@@ -10,6 +10,7 @@ from app.agents.router_agent import route_query
 
 
 # 🔥 IMPROVED RAG PROMPT (BALANCED)
+# 🔥 IMPROVED RAG PROMPT (UPDATED FOR NEW LANGCHAIN)
 def get_qa_chain(llm, retriever):
 
     prompt_template = """
@@ -40,10 +41,20 @@ def get_qa_chain(llm, retriever):
     )
 
     def qa_fn(query):
-        docs = retriever.get_relevant_documents(query)
+        # ✅ FIXED HERE (new LangChain method)
+        docs = retriever.invoke(query)
+
+        # Safety check
+        if not docs:
+            return "Not found in the document."
+
         context = "\n\n".join([doc.page_content for doc in docs])
 
-        final_prompt = PROMPT.format(context=context, question=query)
+        final_prompt = PROMPT.format(
+            context=context,
+            question=query
+        )
+
         return llm.invoke(final_prompt)
 
     return qa_fn

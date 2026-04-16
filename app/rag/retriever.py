@@ -51,8 +51,8 @@ def document_loader(file):
 # 🔹 SPLIT TEXT (IMPROVED 🔥)
 def text_splitter(data):
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=1200,        # 👈 slightly smaller = better matching
-        chunk_overlap=200,     # 👈 more overlap = better context retention
+        chunk_size=1500,        # 👈 slightly smaller = better matching
+        chunk_overlap=300,     # 👈 more overlap = better context retention
     )
     return splitter.split_documents(data)
 

@@ -12,15 +12,15 @@ from app.agents.router_agent import route_query
 # 🔥 IMPROVED RAG PROMPT
 def get_qa_chain(llm, retriever):
 
-    prompt_template = """
-You are a document-based assistant.
+   prompt_template = """
+You are a document extraction system.
 
-Rules:
-- Extract ALL relevant information from the context
-- If question involves multiple items (like modules), include ALL of them
-- Do NOT miss any section
-- Do NOT summarize unless asked
-- Do NOT add external knowledge
+STRICT RULES:
+- Extract EXACT text from the document
+- Do NOT summarize
+- Do NOT skip anything
+- Include ALL sections present in context
+- Preserve original wording as much as possible
 
 Context:
 {context}
@@ -28,7 +28,7 @@ Context:
 Question:
 {question}
 
-Answer in structured format:
+Answer:
 """
 
     PROMPT = PromptTemplate(
@@ -37,10 +37,10 @@ Answer in structured format:
     )
 
     def qa_fn(query):
-        docs = retriever.invoke(query + " include all modules all topics")
+        docs = retriever.invoke("full document all content")
 
         # prioritize enough chunks
-        docs = docs[:15]
+        #docs = docs[:15]
 
         # Safety check
         if not docs:
